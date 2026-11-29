@@ -11,97 +11,222 @@ import resources.ImageLoader;
 
 public class CafeRenderer {
 
-    private final CafeMap map;
-
     private BufferedImage background;
-
-    // Isometric map position
-    private final int originX = 500;
-    private final int originY = 190;
+    private BufferedImage counter;
+    private BufferedImage fullSofaSet;
+    private BufferedImage tableSet;
 
     public CafeRenderer(CafeMap map) {
-
-        this.map = map;
 
         background = ImageLoader.loadImage(
             "assets/background/cafe_background.jpeg"
         );
-    }
 
-    // MAIN RENDER METHOD
+        counter = ImageLoader.loadImage(
+            "assets/furniture/counter.png"
+        );
+
+        fullSofaSet = ImageLoader.loadImage(
+            "assets/furniture/full_sofa_set.png"
+        );
+
+        tableSet = ImageLoader.loadImage(
+            "assets/furniture/table_set.png"
+        );
+    }
 
     public void draw(Graphics2D g2) {
 
         Graphics2D g = (Graphics2D) g2.create();
 
-        // Draw generated cafe background
+        // DRAW BACKGROUND
         if (background != null) {
-
             g.drawImage(
                 background,
-                0,
-                0,
-                1000,
-                546,
+                0, 0,
+                1000, 546,
                 null
             );
-
-        } else {
-
-            System.out.println("Cafe background not found!");
-
         }
 
-        // Draw furniture objects
-        drawObjects(g);
+        // DRAW FURNITURE
+        drawFurniture(g);
 
         g.dispose();
     }
 
-    // ISOMETRIC COORDINATES
+    private void drawFurniture(Graphics2D g) {
 
-    private int screenX(int col, int row) {
+        ArrayList<FurnitureSprite> furniture =
+            new ArrayList<>();
 
-        return originX + (col - row) * 32;
+        // --------------------------------
+        // COUNTER - BACK WALL
+        // --------------------------------
 
-    }
+        addFurniture(
+            furniture,
+            counter,
+            570, 270,
+            260, 146
+        );
 
-    private int screenY(int col, int row) {
+        // --------------------------------
+        // SOFA LOUNGE - LEFT SIDE
+        // --------------------------------
 
-        return originY + (col + row) * 16;
+        addFurniture(
+            furniture,
+            fullSofaSet,
+            240, 410,
+            205, 145
+        );
 
-    }
+        // --------------------------------
+        // CUSTOMER TABLES
+        // --------------------------------
 
-    // DRAW OBJECTS IN DEPTH ORDER
+        int tableWidth = 100;
+        int tableHeight = 87;
 
-    private void drawObjects(Graphics2D g) {
+        // BACK ROW
 
-        ArrayList<CafeObject> sortedObjects =
-            new ArrayList<>(map.getObjects());
+        addFurniture(
+            furniture, tableSet,
+            400, 325,
+            tableWidth, tableHeight
+        );
+
+        addFurniture(
+            furniture, tableSet,
+            590, 325,
+            tableWidth, tableHeight
+        );
+
+        // MIDDLE ROW
+
+        addFurniture(
+            furniture, tableSet,
+            390, 390,
+            tableWidth, tableHeight
+        );
+
+        addFurniture(
+            furniture, tableSet,
+            540, 395,
+            tableWidth, tableHeight
+        );
+
+        addFurniture(
+            furniture, tableSet,
+            680, 390,
+            tableWidth, tableHeight
+        );
+
+        // FRONT ROW
+
+        addFurniture(
+            furniture, tableSet,
+            450, 450,
+            tableWidth, tableHeight
+        );
+
+        addFurniture(
+            furniture, tableSet,
+            600, 450,
+            tableWidth, tableHeight
+        );
+
+        // --------------------------------
+        // SORT BACK TO FRONT
+        // --------------------------------
 
         Collections.sort(
-            sortedObjects,
+            furniture,
             Comparator.comparingInt(
-                object -> object.getCol() + object.getRow()
+                sprite -> sprite.bottomY
             )
         );
 
-        for (CafeObject object : sortedObjects) {
+        // --------------------------------
+        // RENDER ALL FURNITURE
+        // --------------------------------
 
-            int x = screenX(
-                object.getCol(),
-                object.getRow()
+        for (FurnitureSprite sprite : furniture) {
+
+            int x = sprite.centerX -
+                    sprite.width / 2;
+
+            int y = sprite.bottomY -
+                    sprite.height;
+
+            g.drawImage(
+                sprite.image,
+                x,
+                y,
+                sprite.width,
+                sprite.height,
+                null
             );
+        }
+    }
 
-            int y = screenY(
-                object.getCol(),
-                object.getRow()
+    // --------------------------------
+    // ADD FURNITURE SPRITE
+    // --------------------------------
+
+    private void addFurniture(
+        ArrayList<FurnitureSprite> furniture,
+        BufferedImage image,
+        int centerX,
+        int bottomY,
+        int width,
+        int height
+    ) {
+
+        if (image != null) {
+
+            furniture.add(
+                new FurnitureSprite(
+                    image,
+                    centerX,
+                    bottomY,
+                    width,
+                    height
+                )
             );
+        }
+    }
 
-            // Furniture sprites will be added here next.
-            // For now, the generated background is displayed
-            // without the old placeholder furniture drawings.
+    // --------------------------------
+    // FURNITURE SPRITE CLASS
+    // --------------------------------
 
+    private static class FurnitureSprite {
+
+        BufferedImage image;
+
+        int centerX;
+        int bottomY;
+
+        int width;
+        int height;
+
+        FurnitureSprite(
+            BufferedImage image,
+            int centerX,
+            int bottomY,
+            int width,
+            int height
+        ) {
+
+            this.image = image;
+
+            this.centerX = centerX;
+            this.bottomY = bottomY;
+
+            this.width = width;
+            this.height = height;
         }
     }
 }
