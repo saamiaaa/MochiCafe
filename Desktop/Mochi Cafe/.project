@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>MochiCafe</name>
+	<comment></comment>
+	<projects>
+	</projects>
+	<buildSpec>
+		<buildCommand>
+			<name>org.eclipse.jdt.core.javabuilder</name>
+			<arguments>
+			</arguments>
+		</buildCommand>
+	</buildSpec>
+	<natures>
+		<nature>org.eclipse.jdt.core.javanature</nature>
+	</natures>
+	<linkedResources>
+		<link>
+			<name>assets/background/welcome_bg.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/background/IMG_6572.PNG</location>
+		</link>
+		<link>
+			<name>assets/characters/IMG_6571.PNG</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/characters/IMG_6571.PNG</location>
+		</link>
+		<link>
+			<name>assets/characters/IMG_6573.PNG</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/characters/IMG_6573.PNG</location>
+		</link>
+		<link>
+			<name>assets/characters/sam_1.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/characters/sam_1.png</location>
+		</link>
+		<link>
+			<name>assets/characters/sam_2.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/characters/sam_2.png</location>
+		</link>
+		<link>
+			<name>assets/characters/sam_3.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/characters/sam_3.png</location>
+		</link>
+		<link>
+			<name>assets/characters/sam_4.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/characters/sam_4.png</location>
+		</link>
+		<link>
+			<name>assets/logo/MochiCafe.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/logo/MochiCafe.png</location>
+		</link>
+	</linkedResources>
+</projectDescription>
