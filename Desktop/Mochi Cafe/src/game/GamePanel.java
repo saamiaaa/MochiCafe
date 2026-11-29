@@ -29,10 +29,6 @@ public class GamePanel extends JPanel {
     private BufferedImage logo;
     private BufferedImage[] samFrames;
 
-    // LOGO
-
-    private final int LOGO_WIDTH = 350;
-
     // SAM
 
     private final int SAM_X = 600;
@@ -57,6 +53,8 @@ public class GamePanel extends JPanel {
     // GAME STATE
 
     private boolean gameStarted = false;
+
+    private CafePanel cafePanel;
 
     // SETTINGS
 
@@ -150,6 +148,25 @@ public class GamePanel extends JPanel {
 
             startButton.setVisible(false);
 
+            // Create the café environment
+
+            cafePanel = new CafePanel();
+
+            cafePanel.setBounds(
+                0, 0,
+                getWidth(), getHeight()
+            );
+
+            add(cafePanel);
+
+            // Keep settings button above the café
+
+            setComponentZOrder(cafePanel, 1);
+            setComponentZOrder(settingsButton, 0);
+
+            settingsButton.setVisible(true);
+
+            revalidate();
             repaint();
 
         });
@@ -157,8 +174,6 @@ public class GamePanel extends JPanel {
         // SAM'S ANIMATION TIMER
 
         animationTimer = new Timer(30, e -> {
-
-            // Sam enters from the bottom
 
             if (!entranceFinished) {
 
@@ -172,8 +187,6 @@ public class GamePanel extends JPanel {
                 }
 
             }
-
-            // Sam slowly waves
 
             else {
 
@@ -282,7 +295,18 @@ public class GamePanel extends JPanel {
 
         gameStarted = false;
 
+        // Remove café environment
+
+        if (cafePanel != null) {
+
+            remove(cafePanel);
+
+            cafePanel = null;
+
+        }
+
         startButton.setVisible(true);
+        settingsButton.setVisible(true);
 
         // Reset Sam's animation
 
@@ -295,6 +319,7 @@ public class GamePanel extends JPanel {
 
         animationTimer.start();
 
+        revalidate();
         repaint();
 
     }
@@ -318,14 +343,11 @@ public class GamePanel extends JPanel {
             RenderingHints.VALUE_TEXT_ANTIALIAS_ON
         );
 
-        // SHOW THE NEW SCREEN AFTER START
+        // WELCOME SCREEN
 
         if (gameStarted) {
 
-            drawTransitionScreen(g2);
-
             g2.dispose();
-
             return;
 
         }
@@ -343,7 +365,7 @@ public class GamePanel extends JPanel {
 
         }
 
-        // LOGO - PRESERVE ORIGINAL PROPORTIONS
+        // LOGO
 
         if (logo != null) {
 
@@ -408,7 +430,7 @@ public class GamePanel extends JPanel {
 
     }
 
-    // CARTOON WELCOME BUBBLE
+    // WELCOME BUBBLE
 
     private void drawWelcomeBubble(Graphics2D g2) {
 
@@ -450,7 +472,7 @@ public class GamePanel extends JPanel {
             40, 40
         );
 
-        // Main heading
+        // Heading
 
         String heading = "Welcome to Mochi Cafe!";
 
@@ -471,7 +493,7 @@ public class GamePanel extends JPanel {
             y + 65
         );
 
-        // Short subtitle
+        // Subtitle
 
         String subtitle = "Your cozy little adventure awaits!";
 
@@ -490,79 +512,6 @@ public class GamePanel extends JPanel {
             subtitle,
             subtitleX,
             y + 108
-        );
-
-    }
-
-    // NEW TRANSITION SCREEN
-
-    private void drawTransitionScreen(Graphics2D g2) {
-
-        g2.setColor(new Color(239, 232, 215));
-
-        g2.fillRect(
-            0, 0,
-            getWidth(), getHeight()
-        );
-
-        // Decorative central card
-
-        g2.setColor(new Color(255, 248, 226));
-
-        g2.fillRoundRect(
-            190, 190,
-            620, 260,
-            45, 45
-        );
-
-        g2.setColor(new Color(105, 76, 59));
-
-        g2.setStroke(new BasicStroke(5));
-
-        g2.drawRoundRect(
-            190, 190,
-            620, 260,
-            45, 45
-        );
-
-        // Message
-
-        g2.setFont(
-            new Font("Chalkboard", Font.BOLD, 32)
-        );
-
-        String message = "A new day is blooming...";
-
-        FontMetrics fm = g2.getFontMetrics();
-
-        int textX =
-            (getWidth() - fm.stringWidth(message)) / 2;
-
-        g2.setColor(new Color(115, 75, 69));
-
-        g2.drawString(
-            message,
-            textX, 310
-        );
-
-        // Subtitle
-
-        g2.setFont(
-            new Font("Chalkboard", Font.PLAIN, 20)
-        );
-
-        String subtitle = "Preparing your little garden cafe";
-
-        fm = g2.getFontMetrics();
-
-        textX =
-            (getWidth() - fm.stringWidth(subtitle)) / 2;
-
-        g2.setColor(new Color(133, 112, 94));
-
-        g2.drawString(
-            subtitle,
-            textX, 355
         );
 
     }
@@ -656,7 +605,7 @@ public class GamePanel extends JPanel {
 
     }
 
-    // ROUNDED BORDER FOR SETTINGS BUTTON
+    // ROUNDED SETTINGS BORDER
 
     private class RoundedBorder extends AbstractBorder {
 
