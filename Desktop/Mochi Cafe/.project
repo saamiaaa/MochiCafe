@@ -51,6 +51,46 @@
 			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/characters/sam_4.png</location>
 		</link>
 		<link>
+			<name>assets/furniture/chair.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/chair.png</location>
+		</link>
+		<link>
+			<name>assets/furniture/counter.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/counter.png</location>
+		</link>
+		<link>
+			<name>assets/furniture/full_sofa_set.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/full_sofa_set.png</location>
+		</link>
+		<link>
+			<name>assets/furniture/long_sofa.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/long sofa.png</location>
+		</link>
+		<link>
+			<name>assets/furniture/round_table_decoration.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/round table.png</location>
+		</link>
+		<link>
+			<name>assets/furniture/sofa.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/sofa.png</location>
+		</link>
+		<link>
+			<name>assets/furniture/table.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/table.png</location>
+		</link>
+		<link>
+			<name>assets/furniture/table_set.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/table_set.png</location>
+		</link>
+		<link>
 			<name>assets/logo/MochiCafe.png</name>
 			<type>1</type>
 			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/logo/MochiCafe.png</location>
