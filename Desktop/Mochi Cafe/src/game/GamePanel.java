@@ -106,10 +106,10 @@ public class GamePanel extends JPanel {
 
         settingsButton = new JButton("⚙");
 
-        settingsButton.setBounds(25, 20, 60, 60);
+        settingsButton.setBounds(20, 20, 48, 48);
 
         settingsButton.setFont(
-            new Font("SansSerif", Font.BOLD, 34)
+            new Font("SansSerif", Font.BOLD, 27)
         );
 
         settingsButton.setForeground(
@@ -148,7 +148,7 @@ public class GamePanel extends JPanel {
 
             startButton.setVisible(false);
 
-            // Create the café environment
+            // Create the cafe environment
 
             cafePanel = new CafePanel();
 
@@ -159,11 +159,12 @@ public class GamePanel extends JPanel {
 
             add(cafePanel);
 
-            // Keep settings button above the café
+            // Keep settings button above the cafe
 
-            setComponentZOrder(cafePanel, 1);
             setComponentZOrder(settingsButton, 0);
+            setComponentZOrder(cafePanel, 1);
 
+            settingsButton.setBounds(20, 20, 48, 48);
             settingsButton.setVisible(true);
 
             revalidate();
@@ -186,9 +187,7 @@ public class GamePanel extends JPanel {
 
                 }
 
-            }
-
-            else {
+            } else {
 
                 animationCounter++;
 
@@ -295,7 +294,7 @@ public class GamePanel extends JPanel {
 
         gameStarted = false;
 
-        // Remove café environment
+        // Remove cafe environment
 
         if (cafePanel != null) {
 
@@ -304,6 +303,8 @@ public class GamePanel extends JPanel {
             cafePanel = null;
 
         }
+
+        settingsButton.setBounds(20, 20, 48, 48);
 
         startButton.setVisible(true);
         settingsButton.setVisible(true);
