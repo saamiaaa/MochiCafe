@@ -16,9 +16,9 @@
 	</natures>
 	<linkedResources>
 		<link>
-			<name>assets/background/cafe_background.jpeg</name>
+			<name>assets/background/cafe_counter_bg.jpeg</name>
 			<type>1</type>
-			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/background/cafe_background.jpeg</location>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/background/cafe_counter_bg.jpeg</location>
 		</link>
 		<link>
 			<name>assets/background/welcome_bg.png</name>
@@ -34,6 +34,11 @@
 			<name>assets/characters/IMG_6573.PNG</name>
 			<type>1</type>
 			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/characters/IMG_6573.PNG</location>
+		</link>
+		<link>
+			<name>assets/characters/customer_lily.png</name>
+			<type>1</type>
+			<location>/Users/fahimsami/Desktop/Mochi Cafe/assets/characters/customer_lily.png</location>
 		</link>
 		<link>
 			<name>assets/characters/sam_1.png</name>
